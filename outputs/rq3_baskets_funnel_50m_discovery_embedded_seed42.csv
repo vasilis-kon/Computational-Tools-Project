@@ -1,0 +1,9 @@
+step,listens,users,organic,recommended
+all listens,46467212.0,9238,,
+D1 real listens (>= 50% played),29439278.0,9209,,
+D2 stream label known,14370437.0,8214,,
+D8 track has an embedding,13919958.0,8209,,
+D5 users with >= 100 tracks in both streams,10161597.0,3505,,
+D4 baskets with >= 2 tracks,,3505,471406.0,598389.0
+D6 at most 100 baskets per user and stream,,3505,275107.0,289342.0
+D7 matched basket sizes,,3505,254502.0,254502.0

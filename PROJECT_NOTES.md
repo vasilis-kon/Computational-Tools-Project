@@ -1,6 +1,6 @@
 # Project notes: do recommendations broaden or narrow listening? (Yambda)
 
-Last updated: 2026-11-16. Hand-in: 4 December 2026.
+Last updated: 2026-12-03. Hand-in: 4 December 2026.
 **To continue in a new session: give Claude this file and say "continue from PROJECT_NOTES.md".**
 
 ## 1. Question and data
@@ -21,13 +21,15 @@ Last updated: 2026-11-16. Hand-in: 4 December 2026.
 | `notebooks/01_initial_analysis.ipynb` | first organic-vs-recommended comparison |
 | `notebooks/02_broaden_or_narrow_three_methods.ipynb` | diversity, MinHash/LSH (own), A-Priori/PCY (own) |
 | `notebooks/03_embeddings_sound_analysis.ipynb` | embeddings: audio spread, own spherical k-means pseudo-genres, session coherence, user similarity |
-| `notebooks/04_louvain_sound_graph.ipynb` | NB04: RQ4 Method B (Louvain), one half of RQ4: own Louvain on a kNN graph of audio embeddings (top 50k tracks), tests vs networkx, stability sweep |
-| `RQ4_pipeline/` | k-means vs Louvain: notebooks 00-04 (Louvain groups for all tracks, comparison, co-listening graph, listening space, main question with Louvain); see `RQ4_pipeline/README.md` |
-| `scripts/louvain.py`, `scripts/rq4_tools.py` | Peter's Louvain as a module; shared helpers for RQ4_pipeline |
+| `RQ4/RQ4_analysis.ipynb` | **NEW (2026-12-03): all of RQ4 in one notebook that runs end to end** (k-means, Louvain + 17 tests, comparison, co-listening graph, sound vs listening, main question under every genre definition, evidence ledger). `FULL_RUN = False` (default, about 15 min, 5 min with caches) skips only the selection sweeps; `True` runs them (about 80-90 min). See `RQ4/README.md` |
+| `RQ4/scripts/` | helpers for the RQ4 notebook (paths, data loading, partition measures, main-question measures, plots, own copy of `streams.py`) and `test_louvain.py` (the 17 Louvain tests, run from the notebook) |
+| `RQ4/outputs/` | RQ4 results: k-means pseudo-genres (k = 32), `louvain_groups.csv.gz`, all result CSVs. Listening-embedding caches are in `data/processed/rq4/` |
+| `RQ4_kmeans/`, `RQ4_pipeline/` (incl. `99_louvain_sound_graph.ipynb`, formerly `notebooks/04`), `RQ4_extension/` | the ten former RQ4 notebooks, superseded by `RQ4/` but kept for reference; their numbers are those of the earlier runs |
+| `scripts/louvain.py`, `scripts/rq4_tools.py` | Peter's Louvain as a module and helpers for the former RQ4_pipeline (not used by `RQ4/`) |
 | `data/raw/yambda/` | raw files (50M events, mappings, embeddings) |
 | `data/processed/` | extracted 50M embeddings |
 
-Run everything from any folder with `python ...` (`uv` is not installed). Notebooks find the project root themselves.
+Run everything from any folder with `python ...` (`uv` is not installed). Notebooks find the project root themselves. The RQ4 notebook needs `gensim` (>= 4.4) in addition to numpy, pandas, scipy, pyarrow, matplotlib, scikit-learn and networkx.
 
 ## 3. Findings on Yambda-50M (10,000 users, 46.5M listens, 301 days)
 - `is_organic`: 1 = organic, 0 = recommended (dataset card). Behaviour supports it: 65% of first listens of a (user, track) come via recommendation, 77% of organic listens are repeats.
@@ -43,7 +45,16 @@ Run everything from any folder with `python ...` (`uv` is not installed). Notebo
 - Own implementations, each validated: MinHash/LSH vs exact Jaccard (S-curve matches theory, recall 0.87-0.90 with 4% of pairs checked), A-Priori and PCY vs a naive counter (identical; PCY counts about 100x fewer candidates), spherical k-means vs scikit-learn (same mean cosine 0.683 vs 0.682, ARI about 0.7).
 - Effect sizes are modest (+28% artists, -6% audio spread, about 2 genres of 16); the tiny p-values come from the sample size.
 - `reports/*.html` still show the numbers of the old per-listen rule.
-- RQ4 Method B (NB04, one half of RQ4): d = 30, k = 20, γ = 1 → 26-28 groups, seed ARI 0.77, artist purity 0.85 (k-means 0.79); ARI vs k-means pseudo-genres 0.43. RQ4 comparison done in `RQ4_pipeline/`: Louvain vs k-means ARI 0.40-0.45 / NMI 0.61-0.63 (k-means self-agreement 0.62-0.69, Louvain 0.80); core tracks agree 74%, border tracks 38%; Louvain groups follow co-listening more (Q 0.58 vs 0.52) but equal without same-artist/album links (0.38 vs 0.37); main question unchanged with Louvain groups (recommended narrower, P 0.43-0.47).
+- **RQ4 (pseudo-genres real or a k-means artefact?)**, numbers from `RQ4/RQ4_analysis.ipynb` (run 2026-12-02/03, macOS; they supersede the RQ4_pipeline numbers):
+  - k-means (k = 32): no elbow, silhouette about 0.2 (null 0.01), seed ARI 0.58-0.69, artist purity 0.75 vs 0.17 shuffled; k = 32 is a convenient point in a plateau of about 16-64. Labels identical to the old `RQ4_kmeans` export.
+  - Louvain on a kNN graph of the audio embeddings (top 50k tracks, d = 30, k = 20, γ = 1): 26-28 groups, Q 0.85, seed ARI 0.77, artist purity 0.85 (k-means 0.79); all 17 tests pass. This run reproduces Peter's original macOS run exactly; the former Windows re-run in `RQ4_pipeline` gave seed ARI 0.80 (floating-point rounding). Other tracks get a group by a 20-neighbour vote (97.5-97.9% accurate on held-out graph tracks).
+  - Louvain vs k-means: ARI 0.40-0.45 / NMI 0.61-0.63 (k-means self-agreement 0.62-0.69, Louvain 0.77); 8 one-to-one matches (26% of tracks); core tracks agree 73%, border tracks 38%.
+  - Co-listening graph: Louvain groups Q 0.59 vs k-means 0.52 at the same number of groups, equal without same-artist/album links (0.38 vs 0.37); k-means keeps 66-78% of Q without those links (k = 8-64); sound groups capture 60-69% of the modularity of Louvain on the listening graph itself (Q 0.85, about 104 communities).
+  - Sound vs listening: audio predicts 42% of the item2vec listening variance (40% for unseen artists); every group cohesive in listening space (k-means 0.20-0.32, Louvain 0.27); recommended stream more aligned with sound than organic for both partitions.
+  - Main question with every genre definition incl. Louvain: recommended narrower in sound (37 of 38 sound/listening comparisons, P 0.34-0.48; Louvain P 0.41-0.44, as large as k-means or slightly larger), broader in artists (P 0.80). Grows with N (N = 100: all 38 narrower).
+  - Answer: not an artefact of k-means, but regions of a continuous sound space; aggregate statements are robust, single pseudo-genres fragile.
+  - Small open points from an independent review of `RQ4/` (not fixed yet): k-means labels are refitted every run although docs call them cached; `32` hard-coded in a few places instead of `K_CHOSEN`; discovery curves (7.5) now use the main sample instead of all embedded tracks; a few printed tables of the old extension notebooks dropped (data still in the CSVs); some "Reading" numbers off by 0.01.
+  - Complete run with `FULL_RUN = True` and `FORCE_RECOMPUTE = True` on 2026-12-03: no errors; the k-means sweep reproduces the `RQ4_kmeans` numbers, the Louvain sweep again selects d = 30, k = 20, γ = 1, the second item2vec training gives the same R² (0.416 vs 0.416), and all directions in section 7 are unchanged. Close the lid only with Amphetamine's closed-display mode: macOS sleep pauses long runs.
 
 ## 4. Machine limits
 15.2 GB RAM (only about 5.5 GB free with other apps open), 16 logical CPUs, about 93 GB free disk, Windows. Close heavy apps before big runs and keep one run under about 8 GB.
@@ -67,4 +78,5 @@ Phase 4: check that conclusions hold at 500M (effect sizes and confidence interv
 - Confirm formal requirements with the official brief (distributed framework? report length? outside method?).
 - Which 2-3 methods are the formal course methods in the report (currently: MinHash/LSH, A-Priori/PCY, k-means).
 - Which research question(s) are core vs stretch (the original summary suggested RQ6, drift over time, as stretch).
-- Optional extras not done: graph analysis (Louvain etc., Week 7), ALS as outside method, drift over time.
+- Graph analysis (Louvain, Week 7) is done for RQ4 (`RQ4/`). Optional extras not done: ALS as outside method, drift over time.
+- RQ4: decide whether to fix the review points listed in section 3 and whether to delete the superseded `RQ4_kmeans/`, `RQ4_pipeline/`, `RQ4_extension/` folders.

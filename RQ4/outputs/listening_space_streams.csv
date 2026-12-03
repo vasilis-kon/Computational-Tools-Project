@@ -1,0 +1,49 @@
+stream,measure,k,value
+organic,R^2 audio -> listening (random tracks),,0.41516849002964096
+organic,mean of top 10 canonical corr (random tracks),,0.7357976589685155
+organic,R^2 audio -> listening (unseen artists),,0.3965262012921048
+organic,mean of top 10 canonical corr (unseen artists),,0.7160197551884686
+organic,"cohesion lift, same-artist/album pairs excluded",8,0.2000252490372243
+organic,listening clusters vs sound pseudo-genres (ARI),8,0.2669447492387826
+organic,artist purity lift of listening clusters,8,0.4942772791666528
+organic,"cohesion lift, same-artist/album pairs excluded",16,0.24313848457008888
+organic,listening clusters vs sound pseudo-genres (ARI),16,0.24041674846102346
+organic,artist purity lift of listening clusters,16,0.4967737336199376
+organic,"cohesion lift, same-artist/album pairs excluded",32,0.29227563743593776
+organic,listening clusters vs sound pseudo-genres (ARI),32,0.19795977536711082
+organic,artist purity lift of listening clusters,32,0.46869276316563907
+organic,"cohesion lift, same-artist/album pairs excluded",64,0.3150503808473608
+organic,listening clusters vs sound pseudo-genres (ARI),64,0.1477328827339733
+organic,artist purity lift of listening clusters,64,0.44580800435539675
+recommended,R^2 audio -> listening (random tracks),,0.6291910845160862
+recommended,mean of top 10 canonical corr (random tracks),,0.8051235048880028
+recommended,R^2 audio -> listening (unseen artists),,0.6207971176983307
+recommended,mean of top 10 canonical corr (unseen artists),,0.7950587010123172
+recommended,"cohesion lift, same-artist/album pairs excluded",8,0.3229870091116153
+recommended,listening clusters vs sound pseudo-genres (ARI),8,0.35067988370313746
+recommended,artist purity lift of listening clusters,8,0.5283030573943959
+recommended,"cohesion lift, same-artist/album pairs excluded",16,0.3822588599574668
+recommended,listening clusters vs sound pseudo-genres (ARI),16,0.28151303011249884
+recommended,artist purity lift of listening clusters,16,0.5003010252603783
+recommended,"cohesion lift, same-artist/album pairs excluded",32,0.4539194030923001
+recommended,listening clusters vs sound pseudo-genres (ARI),32,0.2253355036262917
+recommended,artist purity lift of listening clusters,32,0.48689855912734437
+recommended,"cohesion lift, same-artist/album pairs excluded",64,0.4837348659953396
+recommended,listening clusters vs sound pseudo-genres (ARI),64,0.16906391733259082
+recommended,artist purity lift of listening clusters,64,0.4307965517645296
+organic,cohesion_lift,Louvain (28 groups),0.26595622921481
+organic,cohesion_lift,k-means project file (k = 32),0.2836943768141603
+organic,cohesion_lift,"k-means, k = 28",0.27991553307852035
+organic,cohesion_lift,"k-means, k = 32",0.29273311991705253
+recommended,cohesion_lift,Louvain (28 groups),0.4086431726251928
+recommended,cohesion_lift,k-means project file (k = 32),0.44381483741425537
+recommended,cohesion_lift,"k-means, k = 28",0.43702588307913964
+recommended,cohesion_lift,"k-means, k = 32",0.4533922951693727
+organic,NMI_with_listening_Louvain,Louvain (28 groups),0.4148288260964407
+organic,NMI_with_listening_Louvain,k-means project file (k = 32),0.4124471580902808
+organic,NMI_with_listening_Louvain,"k-means, k = 28",0.4174404574418132
+organic,NMI_with_listening_Louvain,"k-means, k = 32",0.4260799007313992
+recommended,NMI_with_listening_Louvain,Louvain (28 groups),0.467025953782323
+recommended,NMI_with_listening_Louvain,k-means project file (k = 32),0.4731012359269708
+recommended,NMI_with_listening_Louvain,"k-means, k = 28",0.47570406817918687
+recommended,NMI_with_listening_Louvain,"k-means, k = 32",0.47784280829921655

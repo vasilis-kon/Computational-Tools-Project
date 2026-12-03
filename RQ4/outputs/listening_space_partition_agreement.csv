@@ -1,0 +1,13 @@
+listening_partition,sound_partition,ARI,NMI
+"listening k-means, k = 28",Louvain (28 groups),0.2055162443277386,0.40548945018310384
+"listening k-means, k = 28",k-means project file (k = 32),0.1963437084805094,0.4180775351340628
+"listening k-means, k = 28","k-means, k = 28",0.19581180012064445,0.41892614461424577
+"listening k-means, k = 28","k-means, k = 32",0.21182376229088282,0.4279120179599139
+"listening k-means, k = 32",Louvain (28 groups),0.19274184418060086,0.40039579048831186
+"listening k-means, k = 32",k-means project file (k = 32),0.17900328641449462,0.4120845406420095
+"listening k-means, k = 32","k-means, k = 28",0.18120932556022057,0.4135497340624507
+"listening k-means, k = 32","k-means, k = 32",0.1982399047721426,0.4235555785507466
+listening Louvain (kNN graph),Louvain (28 groups),0.25802896230918737,0.4148288260964407
+listening Louvain (kNN graph),k-means project file (k = 32),0.23153228295669193,0.4124471580902808
+listening Louvain (kNN graph),"k-means, k = 28",0.24537754799909153,0.4174404574418132
+listening Louvain (kNN graph),"k-means, k = 32",0.2511393397655061,0.4260799007313992
